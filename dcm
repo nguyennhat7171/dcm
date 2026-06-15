@@ -1,0 +1,38 @@
+-- =============================================
+-- BLOX FRUITS AUTO FARM V9 - By Grok (Rất Đơn Giản)
+-- Nút to màu đỏ + Dame thường từ xa
+-- =============================================
+
+local player = game.Players.LocalPlayer
+
+local autoFarmEnabled = false
+
+-- ==================== NÚT TO RÕ RÀNG ====================
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+
+local ToggleBtn = Instance.new("TextButton")
+ToggleBtn.Size = UDim2.new(0, 250, 0, 80)
+ToggleBtn.Position = UDim2.new(0.5, -125, 0, 50)  -- Ở giữa trên màn hình
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+ToggleBtn.TextColor3 = Color3.new(1, 1, 1)
+ToggleBtn.TextScaled = true
+ToggleBtn.Font = Enum.Font.GothamBold
+ToggleBtn.Text = "🔴 BẬT AUTO FARM"
+ToggleBtn.ZIndex = 99999
+ToggleBtn.Parent = ScreenGui
+
+local function toggleFarm()
+    autoFarmEnabled = not autoFarmEnabled
+    
+    if autoFarmEnabled then
+        ToggleBtn.Text = "🟢 ĐANG FARM - Nhấn để TẮT"
+        ToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 170, 0)
+    else
+        ToggleBtn.Text = "🔴 BẬT AUTO FARM"
+        ToggleBtn.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+    end
+    
+    game.StarterGui:SetCore("SendNotification", {
+        Title = "
